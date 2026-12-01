@@ -5,6 +5,9 @@
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Hosting-FFCA28?logo=firebase)
+![PostgreSQL en Neon](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-API%20backend-2496ED?logo=docker&logoColor=white)
+![Render](https://img.shields.io/badge/Render-Hosting%20API-46E3B7?logo=render&logoColor=white)
 ![Cloudinary](https://img.shields.io/badge/Cloudinary-Media%20Storage-3448C5?logo=cloudinary)
 
 Aplicación web para una concesionaria de vehículos. AutoLatino permite explorar el inventario, enviar solicitudes de contacto y crédito, y administrar vehículos, solicitudes y contactos desde un panel interno.
