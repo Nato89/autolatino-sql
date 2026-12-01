@@ -1,0 +1,407 @@
+/* ============================================
+   1. CONTENEDOR PRINCIPAL
+   ============================================ */
+
+.detailPage {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 2rem 2rem 0;
+    background-color: var(--bg-main);
+    min-height: 100vh;
+    padding-top: 100px;
+}
+
+.titulo {
+    font-family: var(--font-title);
+    color: var(--gold-primary);
+    font-size: 3rem;
+    margin-left: 5%;
+    margin-right: 40%;    
+}
+
+.headerRow {
+    display: flex;    
+    align-items: center;
+    width: 90%;
+    margin: 0 auto;
+    border-bottom: 2px solid var(--gold-primary);
+    padding-bottom: 20px;
+     margin-bottom: 2rem;
+}
+
+.backToListBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    color: var(--gold-primary);
+    border: 2px solid var(--gold-primary);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.backToListBtn:hover {
+    background-color: var(--gold-primary);
+    color: var(--text-dark);
+    transform: scale(1.05);
+}
+
+.mainContent {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+}
+
+/* ============================================
+   2. GALERÍA
+   ============================================ */
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.mainImage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5rem;
+    width: 100%;
+}
+
+.mainImage img {
+    width: 600px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 5px;    
+}
+
+.mainImage > img {
+    cursor: zoom-in;
+}
+
+.zoomed {
+    transform: scale(1.5);
+    cursor: zoom-out;
+    z-index: 1001;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.5);
+    transition: transform 0.3s ease;
+}
+
+.arrowLeft img,
+.arrowRight img {
+    width: 100px;
+    height: auto;
+}
+
+.arrowLeft,
+.arrowRight {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.arrowLeft:hover,
+.arrowRight:hover {
+    transform: scale(1.15);
+}
+
+.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.thumbnails img {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.thumbnails img:hover {
+    transform: scale(1.05);
+}
+
+/* ============================================
+   3. SECCIÓN INFERIOR (INFO + BOTONES)
+   ============================================ */
+
+.bottomSection {
+    display: flex;
+    flex-direction: row;
+    gap: 3rem;
+    width: 100%;
+    align-items: center;
+}
+
+/* --- 3.1 INFO DEL VEHÍCULO (izquierda) --- */
+
+.info {
+    background-color: var(--bg-nav);
+    color: var(--text-light);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 600px;
+}
+
+.info h1 {
+    font-family: var(--font-body);
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.info p {
+    font-family: var(--font-body);
+    font-size: 1.3rem;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.yearKmRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between
+}
+
+.badge {
+    display: inline-block;
+    background: transparent;
+    color: var(--gold-primary);
+    padding: 0.2rem 1rem;
+    border: 2px solid var(--gold-primary);
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    width: auto;
+}
+
+.priceRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+   justify-content: space-between
+}
+
+.priceLabel {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #FFFFFF;
+    letter-spacing: 0.5px;
+}
+
+.priceValue {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold-primary);
+    letter-spacing: 4px;    
+}
+
+.divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--gold-primary);
+    margin: 0.5rem 0;
+}
+
+/* --- 3.2 BOTONES (derecha) --- */
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    align-items: flex-start;
+    justify-content: center;
+    flex: 1;
+    padding-left: 5rem;
+}
+
+.buttonWrapperRelative {
+    position: relative;
+}
+
+.whatsappIconFloat {
+    position: absolute;
+    right: -42px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 80px;
+    height: 80px;
+}
+
+.volverBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 2rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s ease;
+}
+
+.volverBtn:hover {
+    transform: translateX(-4px);
+}
+
+/* ============================================
+   4. ADMIN ACTIONS
+   ============================================ */
+
+.infoHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.adminActions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.editBtn,
+.deleteBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.editBtn {
+    color: #FFFFFF;
+}
+
+.deleteBtn {
+    color: #DC2626;
+}
+
+.editBtn:hover,
+.deleteBtn:hover {
+    transform: scale(1.2);
+}
+
+/* ============================================
+   TEXTO CARGANDO
+   ============================================ */
+
+.loadingText {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    text-align: center;
+    padding: 4rem;
+    margin-top: 100px;
+}
+
+/* ============================================
+   5. FEATURES
+   ============================================ */
+
+.features {
+  display: flex;
+  flex-direction: column; /* Obliga a que cada renglón vaya en su propia fila */
+  gap: 4px; /* Espacio entre cada renglón */
+}
+
+.features p {
+  margin: 0;
+}
+
+/* ============================================
+   6. RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+     .backToListBtn {
+        margin-right: 5%;  /* Un poco de margen a la izquierda para que no se pegue al título */
+     }
+
+    .arrowLeft,
+    .arrowRight {
+        display: none;
+    }
+
+    .bottomSection {
+        flex-direction: column;   
+        gap: 2rem;
+    }
+
+    .info {
+        width: 100%;
+        flex: none;         
+        padding: 2rem; 
+    }        
+
+    .actions {
+        width: 100%;             
+        padding-left: 0;         
+        align-items: center;     
+    }
+}
+
+@media (max-width: 460px) {
+    .headerRow {
+        gap: 1rem;
+    }
+    
+    .titulo {
+        margin-right: 0;
+    }
+
+    .yearKmRow {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .priceRow {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .thumbnails {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}

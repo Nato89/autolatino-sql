@@ -1,0 +1,127 @@
+.navbar {
+    background-color: var(--bg-nav);
+    padding: 1rem 2rem;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 4px solid var(--gold-primary);
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.logoIcon {
+    height: 40px;
+    width: auto;
+}
+
+.logoText {
+    height: auto;
+    width: 92px;
+    margin-top: 0.2rem;
+}
+
+.menuWrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.menu li:last-child {
+    position: absolute;
+    right: 0;
+}
+
+.menu li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    display: inline-block;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.menu li a:hover {
+    color: var(--gold-primary);
+    transform: scale(1.15);
+}
+
+.menuBtn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.menuBtn img {
+    width: 40px;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .menuBtn {
+        display: block;
+        margin-left: auto;
+    }
+
+    .menuWrapper {
+        flex: none;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100vw;
+        height: calc(100vh - 80px);
+        background-color: var(--bg-nav);
+        padding: 3rem 2rem;
+        gap: 2.5rem;
+        margin-left: 0;
+        z-index: 999;
+        align-items: flex-end;
+        justify-content: flex-start;
+    }
+
+    .menu li:last-child {
+        position: static;
+    }
+
+    .menuOpen {
+        display: flex;
+    }
+
+    .menu li a {
+        font-size: 1.8rem;
+    }
+
+    .menu li button {
+        font-size: 1.8rem;
+        padding: 1rem 2rem;
+    }
+}

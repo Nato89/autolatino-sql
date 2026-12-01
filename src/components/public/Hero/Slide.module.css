@@ -1,0 +1,150 @@
+/* ============================================
+   1. CONTENEDOR PRINCIPAL DEL SLIDE
+   ============================================ */
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-position: right top;
+    background-size: 60% 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+}
+
+.active {
+    display: flex;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ============================================
+   2. CONTENIDO DEL SLIDE
+   ============================================ */
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 30%;
+    width: 100%;
+}
+
+.content .buttonWrapper {
+    align-self: center;
+}
+
+/* ============================================
+   3. BOTONES CON ÍCONO
+   ============================================ */
+
+.buttonWithIcon {
+    padding-right: 0px;
+}
+
+.whatsappIcon {
+    width: 40px;
+    height: 40px;
+    margin-left: 5px;
+}
+
+.buttonWrapperRelative {
+    position: relative;
+}
+
+.whatsappIconFloat {
+    position: absolute;
+    right: -42px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 80px;
+    height: 80px;
+}
+
+/* ============================================
+   4. TEXTOS
+   ============================================ */
+
+.title,
+.title2 {
+    font-family: var(--font-body);
+    font-size: 3rem;
+    color: var(--text-dark);
+}
+
+.title :global(.gold),
+.title2 :global(.gold) {
+    color: var(--gold-primary);
+    font-family: var(--font-title);
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.title,
+.title2,
+.subtitle {
+    margin-left: 20%;
+    padding: 0;
+    width: 100%;
+}
+
+/* ============================================
+   5. RESPONSIVE (MÓVIL)
+   ============================================ */
+
+@media (max-width: 768px) {
+    .content {
+        max-width: 100%;
+        padding: 0.1rem;
+        padding-top: 10%;
+        align-items: flex-start;
+        text-align: left;
+        gap: 4rem;
+    }
+
+    .title,
+    .title2 {
+        font-size: 3.2rem;
+    }
+
+    .subtitle {
+        font-size: 1.5rem;
+    }
+
+    .title,
+    .title2,
+    .subtitle {
+        margin-left: 0;
+    }
+
+    .slide {
+        background-position: center;
+        background-size: cover;
+        align-items: flex-start;
+        background-color: rgba(255, 255, 255, 0.3);
+        background-blend-mode: overlay;
+    }
+
+    .dot {
+        width: 10px;
+        height: auto;
+    }
+
+    .buttonWrapper button {
+        font-size: 1.5rem;
+        padding: 1rem 2rem;
+    }
+}

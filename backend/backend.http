@@ -1,0 +1,186 @@
+@backend_HostAddress = http://localhost:5022
+@firebaseToken = REPLACE_WITH_VALID_FIREBASE_ID_TOKEN
+@vehicleId = 00000000-0000-0000-0000-000000000001
+@contactId = 00000000-0000-0000-0000-000000000002
+@creditApplicationId = REPLACE_WITH_CREATED_ID
+
+### List vehicles
+GET {{backend_HostAddress}}/api/vehicles
+Accept: application/json
+
+### Get a vehicle by ID
+GET {{backend_HostAddress}}/api/vehicles/{{vehicleId}}
+Accept: application/json
+
+### Create a vehicle (replace @vehicleId with the returned ID for later requests)
+POST {{backend_HostAddress}}/api/vehicles
+Content-Type: application/json
+Authorization: Bearer {{firebaseToken}}
+
+{
+  "brand": "Toyota",
+  "model": "Corolla",
+  "year": 2022,
+  "price": 85000000,
+  "km": 18000,
+  "transmission": "Automático",
+  "features": "Soat vigente, aire acondicionado",
+  "images": [
+    "https://YOUR_CLOUD.res.cloudinary.com/image/upload/v123/autolatino-sql/vehiculos/vehicle-1.jpg",
+    "https://YOUR_CLOUD.res.cloudinary.com/image/upload/v123/autolatino-sql/vehiculos/vehicle-2.jpg"
+  ]
+}
+
+### Replace vehicle data and images
+PUT {{backend_HostAddress}}/api/vehicles/{{vehicleId}}
+Content-Type: application/json
+Authorization: Bearer {{firebaseToken}}
+
+{
+  "brand": "Toyota",
+  "model": "Corolla",
+  "year": 2022,
+  "price": 83000000,
+  "km": 19000,
+  "transmission": "Automático",
+  "features": "Soat vigente",
+  "images": [
+    "https://YOUR_CLOUD.res.cloudinary.com/image/upload/v123/autolatino-sql/vehiculos/vehicle-updated.jpg"
+  ]
+}
+
+### Delete a vehicle
+DELETE {{backend_HostAddress}}/api/vehicles/{{vehicleId}}
+Authorization: Bearer {{firebaseToken}}
+
+### Invalid vehicle image count (expected 400)
+POST {{backend_HostAddress}}/api/vehicles
+Content-Type: application/json
+Authorization: Bearer {{firebaseToken}}
+
+{
+  "brand": "Toyota",
+  "model": "Corolla",
+  "year": 2022,
+  "price": 85000000,
+  "km": 18000,
+  "transmission": "Automático",
+  "images": []
+}
+
+### List contacts
+GET {{backend_HostAddress}}/api/contacts
+Accept: application/json
+Authorization: Bearer {{firebaseToken}}
+
+### Get a contact by ID
+GET {{backend_HostAddress}}/api/contacts/{{contactId}}
+Accept: application/json
+Authorization: Bearer {{firebaseToken}}
+
+### Create a contact
+POST {{backend_HostAddress}}/api/contacts
+Content-Type: application/json
+
+{
+  "nombre": "María Pérez",
+  "celular": "3001234567",
+  "email": "maria@example.com",
+  "asunto": "Consulta de vehículo",
+  "mensaje": "Quisiera más información sobre el vehículo."
+}
+
+### Delete a contact (replace @contactId with a real ID)
+DELETE {{backend_HostAddress}}/api/contacts/{{contactId}}
+Authorization: Bearer {{firebaseToken}}
+
+### Non-existent vehicle (expected 404 when database is configured)
+GET {{backend_HostAddress}}/api/vehicles/no-existe
+
+### Upload a test image publicly to Cloudinary
+POST {{backend_HostAddress}}/api/upload/vehiculo
+Content-Type: multipart/form-data; boundary=RestClientBoundary
+Authorization: Bearer {{firebaseToken}}
+
+--RestClientBoundary
+Content-Disposition: form-data; name="file"; filename="test-image.png"
+Content-Type: image/png
+
+< ./test-image.png
+--RestClientBoundary--
+
+### Upload a test image privately for a credit application
+POST {{backend_HostAddress}}/api/upload/cedula
+Content-Type: multipart/form-data; boundary=RestClientBoundary
+
+--RestClientBoundary
+Content-Disposition: form-data; name="file"; filename="test-image.png"
+Content-Type: image/png
+
+< ./test-image.png
+--RestClientBoundary--
+
+### Upload a test PDF privately for a credit application
+POST {{backend_HostAddress}}/api/upload/cedula
+Content-Type: multipart/form-data; boundary=RestClientBoundary
+
+--RestClientBoundary
+Content-Disposition: form-data; name="file"; filename="test-document.pdf"
+Content-Type: application/pdf
+
+< ./test-document.pdf
+--RestClientBoundary--
+
+### Create a credit application (replace both file references with upload response values)
+POST {{backend_HostAddress}}/api/credit-applications
+Content-Type: application/json
+
+{
+  "nombres": "Solicitud de prueba",
+  "cedula": "0000000000",
+  "celular": "3000000000",
+  "email": "prueba@example.com",
+  "ocupacion": "empleado",
+  "ingresos": "2-3",
+  "refPersonalNombre": "Referencia de prueba",
+  "refPersonalTel": "3000000001",
+  "refFamiliarNombre": "Familiar de prueba",
+  "refFamiliarTel": "3000000002",
+  "archivos": [
+    {
+      "publicId": "autolatino-sql/creditos/REPLACE_WITH_IMAGE_PUBLIC_ID",
+      "resourceType": "image"
+    },
+    {
+      "publicId": "autolatino-sql/creditos/REPLACE_WITH_PDF_PUBLIC_ID.pdf",
+      "resourceType": "raw"
+    }
+  ]
+}
+
+### List credit applications (admin; bearer token required)
+GET {{backend_HostAddress}}/api/credit-applications
+Accept: application/json
+Authorization: Bearer {{firebaseToken}}
+
+### Get a credit application (replace @creditApplicationId with the POST response id)
+GET {{backend_HostAddress}}/api/credit-applications/{{creditApplicationId}}
+Accept: application/json
+Authorization: Bearer {{firebaseToken}}
+
+### Change a credit application status
+PUT {{backend_HostAddress}}/api/credit-applications/{{creditApplicationId}}
+Content-Type: application/json
+Authorization: Bearer {{firebaseToken}}
+
+{
+  "estado": "En estudio"
+}
+
+### Check a credit application status without exposing its full data
+GET {{backend_HostAddress}}/api/credit-applications/status?cedula=0000000000
+Accept: application/json
+
+### Delete a credit application (replace with an existing ID)
+DELETE {{backend_HostAddress}}/api/credit-applications/{{creditApplicationId}}
+Authorization: Bearer {{firebaseToken}}

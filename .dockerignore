@@ -1,0 +1,11 @@
+.git
+.github
+.firebase
+node_modules
+dist
+borrar
+**/bin
+**/obj
+**/appsettings.Development.json
+.env
+.env.*
