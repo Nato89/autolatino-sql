@@ -2,18 +2,22 @@
 
 ## Resumen
 
-AutoLatino SQL es una aplicación web para una concesionaria de vehículos. El frontend está preparado para Firebase Hosting y el backend .NET para Render; el despliegue de esta copia aún está pendiente de crear y verificar. Neon PostgreSQL almacena vehículos, contactos y solicitudes de crédito; Cloudinary almacena sus archivos. Firebase Authentication atiende el inicio de sesión.
+AutoLatino SQL es una aplicación web para una concesionaria de vehículos. El frontend está desplegado en Firebase Hosting y el backend .NET en Render. Neon PostgreSQL almacena vehículos, contactos y solicitudes de crédito; Cloudinary almacena sus archivos. Firebase Authentication atiende el inicio de sesión.
+
+- **Frontend:** https://autolatino-sql.web.app/
+- **API:** https://autolatino-sql-api.onrender.com/
+- **Health check de Neon:** https://autolatino-sql-api.onrender.com/api/health/database
 
 La lógica reutilizable de React está organizada en hooks y contextos. La seguridad, las reglas de acceso y el tratamiento de datos personales deben seguir revisándose y manteniéndose.
 
 ## Arquitectura actual
 
-- **Frontend:** React 19, TypeScript, Vite 8 y React Router DOM 7. Firebase Hosting publica el contenido compilado de `dist`; la URL pública debe confirmarse después del despliegue.
+- **Frontend:** React 19, TypeScript, Vite 8 y React Router DOM 7. Firebase Hosting publica el contenido compilado de `dist` en https://autolatino-sql.web.app/.
 - **Datos de la aplicación:** Neon PostgreSQL almacena vehículos, imágenes de vehículos, solicitudes de crédito, archivos de crédito y contactos. Los servicios de React llaman la API .NET; el frontend ya no usa Firestore.
 - **Inicio de sesión:** Firebase Authentication. El nombre del asesor también se conserva en `localStorage` para mostrarlo en la interfaz; ese dato local no es un mecanismo de autorización.
 - **Estado compartido:** `src/context/AuthContext.tsx` expone el usuario autenticado y las acciones de sesión. `src/context/VehicleContext.tsx` comparte el inventario, el estado de carga y los filtros del catálogo mediante `useVehicles`; también expone `resetFilters` para restablecer los filtros a sus valores iniciales.
 - **Archivos:** Cloudinary almacena imágenes públicas y archivos privados bajo `autolatino-sql/vehiculos` y `autolatino-sql/creditos`. Las rutas de borrado y lectura privada están limitadas a esa raíz.
-- **Backend:** ASP.NET Core Minimal API sobre .NET 10, en `backend/Program.cs`. Se desplegará como servicio separado `autolatino-sql-api` en Render; no debe reutilizar la URL del servicio de la aplicación anterior. Gestiona Neon y Cloudinary, verifica ID tokens de Firebase para rutas administrativas y expone `GET /api/health/database`.
+- **Backend:** ASP.NET Core Minimal API sobre .NET 10, en `backend/Program.cs`, desplegada como servicio separado `autolatino-sql-api` en https://autolatino-sql-api.onrender.com/; no debe reutilizar la URL del servicio de la aplicación anterior. Gestiona Neon y Cloudinary, verifica ID tokens de Firebase para rutas administrativas y expone `GET /api/health/database`.
 - **Estilos:** CSS Modules y hojas globales.
 
 ## Estructura actual del proyecto
@@ -342,8 +346,8 @@ npm run preview  # Previsualiza la compilación
 
 ## Despliegue de autolatino-sql
 
-El servicio Render y el sitio de Firebase Hosting de esta copia todavía deben crearse o verificarse. Al crear la API, usa el servicio `autolatino-sql-api`, Docker y `backend/Dockerfile`, con contexto de compilación en la raíz del repositorio. El contenedor escucha en el puerto `10000`; configura `/api/health/database` como health check.
+El frontend está publicado en https://autolatino-sql.web.app/ y la API en https://autolatino-sql-api.onrender.com/. Se verificaron `GET /api/health/database` (Neon conectado) y `GET /api/vehicles` (8 registros). La API usa Docker y `backend/Dockerfile`, con contexto de compilación en la raíz y puerto `10000`.
 
-En Render define `DATABASE_URL`, `FIREBASE_PROJECT_ID`, `FIREBASE_ADMIN_UIDS` y las variables `CloudinarySettings__*`. En el entorno de compilación del frontend configura `VITE_API_URL` con la URL nueva de Render y las variables `VITE_FIREBASE_*`. Despliega Hosting con `npm ci`, `npm run build` y `firebase deploy --only hosting --project autolatino-sql`. Añade las URLs finales aquí cuando estén verificadas.
+Para nuevos despliegues, conserva en Render `DATABASE_URL`, `FIREBASE_PROJECT_ID`, `FIREBASE_ADMIN_UIDS` y las variables `CloudinarySettings__*`. En el entorno de compilación del frontend configura `VITE_API_URL=https://autolatino-sql-api.onrender.com` y las variables `VITE_FIREBASE_*`. Despliega Hosting con `npm ci`, `npm run build` y `firebase deploy --only hosting --project autolatino-sql`.
 
 No hay un workflow de GitHub Actions configurado para desplegar Firebase Hosting. `dist` es salida generada y está excluida de Git; compílala antes de cada despliegue. Nunca guardes secretos en el repositorio ni en variables `VITE_*`.
