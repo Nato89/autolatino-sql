@@ -14,7 +14,8 @@ Aplicación web para una concesionaria de vehículos. AutoLatino permite explora
 ## Demo y cuentas de prueba
 
 - **Demo en vivo:** [autolatino-sql.web.app](https://autolatino-sql.web.app/)
-- **API:** [autolatino-sql-api.onrender.com](https://autolatino-sql-api.onrender.com/)
+- **Base de la API (para integraciones):** `https://autolatino-sql-api.onrender.com` (no es una página web).
+- **Endpoint público de vehículos:** [GET /api/vehicles](https://autolatino-sql-api.onrender.com/api/vehicles)
 - **Health check de Neon:** [api/health/database](https://autolatino-sql-api.onrender.com/api/health/database)
 - **Credenciales de demostración:** se facilitan bajo solicitud. Contacta al propietario por mensaje privado; no se publican en este repositorio.
 
